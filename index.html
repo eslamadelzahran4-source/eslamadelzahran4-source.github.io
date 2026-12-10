@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Eslam Adel Zahran · Front-end developer</title>
+    <meta
+      name="description"
+      content="Eslam Adel Zahran, junior front-end developer in Cairo. React projects you can open and use right now."
+    />
+    <meta name="theme-color" content="#0c0f14" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0f14'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='30' font-weight='700' fill='%237dd3a8' text-anchor='middle'%3EEZ%3C/text%3E%3C/svg%3E" />
+    <style>
+      :root {
+        --bg: #0c0f14;
+        --panel: #12171f;
+        --panel-2: #161c26;
+        --line: #232c39;
+        --text: #e9eef5;
+        --muted: #9aa7b8;
+        --accent: #7dd3a8;
+        --accent-dim: rgba(125, 211, 168, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 500px at 80% -10%, #17202b 0%, transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--text);
+      }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 20px 72px;
+      }
+
+      header.hero {
+        padding: 72px 0 40px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-dim);
+        border: 1px solid rgba(125, 211, 168, 0.25);
+        border-radius: 999px;
+        padding: 5px 12px;
+        margin-bottom: 22px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 3px rgba(125, 211, 168, 0.18);
+      }
+
+      h1 {
+        font-size: clamp(34px, 7vw, 56px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+        font-weight: 700;
+      }
+
+      .role {
+        font-size: clamp(16px, 3.4vw, 19px);
+        color: var(--muted);
+        margin: 0 0 26px;
+        max-width: 46ch;
+      }
+
+      .role strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        color: var(--text);
+        background: transparent;
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;
+      }
+
+      .btn:hover {
+        border-color: #35445a;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #06231a;
+        font-weight: 600;
+      }
+
+      .btn.primary:hover {
+        background: #8dddb5;
+      }
+
+      section {
+        padding: 44px 0 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      h2 {
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0;
+        font-weight: 600;
+      }
+
+      .count {
+        font-size: 12px;
+        color: #6f7d90;
+      }
+
+      .projects {
+        display: grid;
+        gap: 14px;
+      }
+
+      .project {
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .project-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .project h3 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: -0.01em;
+      }
+
+      .project .sub {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .project p {
+        margin: 0;
+        color: #c3ccda;
+        font-size: 15px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .tags li {
+        font-size: 11px;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px 9px;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .project-links .btn {
+        font-size: 13px;
+        padding: 8px 13px;
+      }
+
+      .arrow {
+        color: var(--accent);
+      }
+
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .skills span {
+        font-size: 13px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+        padding: 7px 12px;
+      }
+
+      .about p {
+        color: #c3ccda;
+        font-size: 15px;
+        margin: 0 0 12px;
+        max-width: 62ch;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+      }
+
+      .contact-card {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        text-decoration: none;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        background: var(--panel);
+      }
+
+      .contact-card:hover {
+        border-color: #35445a;
+      }
+
+      .contact-card span.label {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .contact-card span.value {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+
+      footer {
+        margin-top: 52px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: #6f7d90;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 16px 56px;
+        }
+        header.hero {
+          padding: 48px 0 32px;
+        }
+        .project {
+          padding: 16px;
+        }
+        .project-top {
+          flex-direction: column;
+          gap: 4px;
+        }
+        .btn {
+          padding: 9px 13px;
+          font-size: 13px;
+        }
+        .links .btn {
+          flex: 1 1 auto;
+          justify-content: center;
+        }
+        section {
+          padding-top: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <span class="eyebrow"><span class="dot"></span>Open to junior front-end roles</span>
+        <h1>Eslam Adel Zahran</h1>
+        <p class="role">
+          <strong>Front-end developer</strong> in Cairo, Egypt. I build small, useful web apps in React and keep them
+          running in the open.
+        </p>
+        <div class="links">
+          <a class="btn primary" href="#projects">See the projects</a>
+          <a class="btn" href="https://github.com/eslamadelzahran4-source" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/islam-zahran-248724306" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="mailto:eslamadelzahran4@gmail.com">Email</a>
+        </div>
+      </header>
+
+      <section id="projects">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <span class="count">both live, both open source</span>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top">
+              <h3>Salah Tracker</h3>
+              <p class="sub">React · Vite · REST API · localStorage</p>
+            </div>
+            <p>
+              A daily tracker for the five prayers: mark each one prayed, qada or missed, keep a streak, and see the
+              last seven days at a glance. Prayer times come from the Aladhan API and are cached per day, so the app
+              still works when you are offline. Arabic and English, right-to-left included.
+            </p>
+            <ul class="tags">
+              <li>React hooks</li>
+              <li>Date handling</li>
+              <li>Fetch + cache</li>
+              <li>RTL layout</li>
+            </ul>
+            <div class="project-links">
+              <a class="btn primary" href="https://eslamadelzahran4-source.github.io/salah-tracker/" target="_blank" rel="noopener">
+                Open live <span class="arrow">↗</span>
+              </a>
+              <a class="btn" href="https://github.com/eslamadelzahran4-source/salah-tracker" target="_blank" rel="noopener">Source</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <h3>Masroof</h3>
+              <p class="sub">React · Vite · SVG charts · localStorage</p>
+            </div>
+            <p>
+              A monthly budget tracker in Egyptian pounds: set the month's budget, log expenses by category, watch the
+              bar and the donut fill up, and export everything to CSV. Everything is stored on the device, so there is
+              no account and no server to keep alive.
+            </p>
+            <ul class="tags">
+              <li>Derived state</li>
+              <li>SVG chart</li>
+              <li>CSV export</li>
+              <li>Form validation</li>
+            </ul>
+            <div class="project-links">
+              <a class="btn primary" href="https://eslamadelzahran4-source.github.io/masroof/" target="_blank" rel="noopener">
+                Open live <span class="arrow">↗</span>
+              </a>
+              <a class="btn" href="https://github.com/eslamadelzahran4-source/masroof" target="_blank" rel="noopener">Source</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-head">
+          <h2>Skills</h2>
+        </div>
+        <div class="skills">
+          <span>React</span>
+          <span>JavaScript (ES6+)</span>
+          <span>HTML5</span>
+          <span>CSS3</span>
+          <span>Responsive design</span>
+          <span>REST APIs</span>
+          <span>Git &amp; GitHub</span>
+          <span>Vite</span>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <div class="section-head">
+          <h2>About</h2>
+        </div>
+        <p>
+          I am a junior front-end developer based in Cairo. I learn by shipping: both projects above are live, written
+          in React, and store their data locally with no backend to maintain.
+        </p>
+        <p>
+          I am looking for a junior front-end role or internship, on-site in Cairo or remote. I am comfortable reading
+          other people's code, working from a design, and asking questions early instead of guessing.
+        </p>
+      </section>
+
+      <section id="contact">
+        <div class="section-head">
+          <h2>Contact</h2>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:eslamadelzahran4@gmail.com">
+            <span class="label">Email</span>
+            <span class="value">eslamadelzahran4@gmail.com</span>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/islam-zahran-248724306" target="_blank" rel="noopener">
+            <span class="label">LinkedIn</span>
+            <span class="value">in/islam-zahran-248724306</span>
+          </a>
+          <a class="contact-card" href="https://github.com/eslamadelzahran4-source" target="_blank" rel="noopener">
+            <span class="label">GitHub</span>
+            <span class="value">@eslamadelzahran4-source</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <span>Eslam Adel Zahran · Cairo, Egypt</span>
+        <span>Hand-written HTML and CSS. No trackers.</span>
+      </footer>
+    </div>
+  </body>
+</html>
